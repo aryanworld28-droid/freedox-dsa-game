@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freedox — Stack DFS & Backtracking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-frame">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <button id="newMazeBtn" class="pill-btn">NEW MAZE</button>
+      <div class="title-banner">FREEDOX</div>
+      <div class="stats-pill">
+        <span>Moves: <strong id="movesCount">0</strong></span>
+        <span>Dead Ends: <strong id="deadEndsCount">0</strong></span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="game-layout">
+      <!-- Left: Maze Board -->
+      <section class="maze-wrapper">
+        <div id="mazeContainer" class="maze-board">
+          <!-- SVG for the orange dashed path -->
+          <svg id="pathSvg" class="path-svg"></svg>
+          <!-- Animated Spider -->
+          <div id="spider" class="spider" aria-label="Spider">🕷️</div>
+        </div>
+
+        <!-- Victory Banner -->
+        <div id="winBanner" class="win-banner hidden">
+          <h2>🎉 Spider is Free!</h2>
+          <p id="winSummary"></p>
+          <p class="final-path-text" id="finalPathText"></p>
+        </div>
+      </section>
+
+      <!-- Right: Stack Panel -->
+      <aside class="stack-panel">
+        <div class="panel-header">STACK</div>
+
+        <div id="statusBadge" class="status-badge info">
+          READY — Spider at A (0,0)
+        </div>
+
+        <div class="stack-container">
+          <div id="stackList" class="stack-list"></div>
+        </div>
+
+        <div class="controls">
+          <button id="stepBtn" class="action-btn push-btn">STEP (PUSH/POP)</button>
+          <button id="autoBtn" class="action-btn auto-btn">AUTO SOLVE</button>
+          <button id="resetBtn" class="action-btn pop-btn">RESET</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
